@@ -1,7 +1,9 @@
 /* AtlasBX Alexandrian Librarian — Offline-first, phone-friendly portal guide & search widget.
  * Mounts into <div id="librarian"></div> without altering host portal styles.
  * Optional future server-side AI hook: window.BOBBYBOT_LIBRARIAN_CONFIG = { aiEndpoint: null, apiHeaders: null }.
- * Ships strictly offline with zero API keys and zero external network calls.
+ * Search and answers run fully offline. Filing a research request sends it to the Librarian's
+ * request inbox (Supabase, public publishable key, insert-only); offline requests wait in a local
+ * outbox, and if sending fails the button offers a prefilled email to the AtlasBX inbox.
  */
 (function () {
   "use strict";
@@ -179,6 +181,129 @@
     saveBrowserQueue(q);
     return { item: item, deduped: false, queue: q };
   }
+  /* ---- Phone research requests -> Librarian queue (GB-63) ----
+   * Primary: Supabase table library_requests (anon INSERT only; public publishable key, safe to ship).
+   * Offline: kept in a localStorage outbox and retried on load, on "online", and every 60s.
+   * Failure while online: offer a prefilled email (mailto) to the AtlasBX company inbox. */
+  var REQUEST_ENDPOINT = {
+    url: "https://vbckbvbyttntlbgbkczv.supabase.co",
+    publicClient: "sb_publishable_4bCctGBi23_k2mvj7rZHug_QKOaaUKM",
+    table: "library_requests",
+    mailTo: "AtlasBX@gmail.com"
+  };
+  var OUTBOX_KEY = "atlasbx_library_request_outbox_v1";
+  var DEVICE_KEY = "atlasbx_library_device_id_v1";
+  function deviceId() {
+    try {
+      var d = localStorage.getItem(DEVICE_KEY);
+      if (!d) { d = "dev-" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem(DEVICE_KEY, d); }
+      return d;
+    } catch (e) { return "dev-unknown"; }
+  }
+  function loadOutbox() {
+    try { var raw = localStorage.getItem(OUTBOX_KEY); if (raw) return JSON.parse(raw) || []; } catch (e) {}
+    return [];
+  }
+  function saveOutbox(list) { try { localStorage.setItem(OUTBOX_KEY, JSON.stringify(list)); } catch (e) {} }
+  function pageContext() {
+    var h = "";
+    try {
+      var on = document.querySelector("[data-p].on, .tab.on, nav .active");
+      h = on ? (on.textContent || "").trim().slice(0, 60) : "";
+      return ((location.pathname.split("/").pop() || "index.html") + (location.hash || "") + (h ? " · " + h : "")).slice(0, 300);
+    } catch (e) { return ""; }
+  }
+  function buildPayload(query, route, verdict) {
+    return {
+      question: String(query).trim().slice(0, 1000),
+      department_guess: route && route.dept ? String(route.dept.name).slice(0, 120) : null,
+      page_context: pageContext(),
+      device_note: ((navigator.userAgent || "") + " · " + (window.innerWidth || 0) + "px · verdict:" + (verdict || "")).slice(0, 300),
+      client_id: deviceId()
+    };
+  }
+  function mailtoHref(p) {
+    var body = "Library research request\n\nQuestion: " + p.question + "\nDepartment guess: " + (p.department_guess || "") +
+      "\nPage: " + (p.page_context || "") + "\nDevice: " + (p.device_note || "") + "\n\n(Sent from the Library of Alexandria phone app.)";
+    return "mailto:" + REQUEST_ENDPOINT.mailTo + "?subject=" + encodeURIComponent("LIBRARY-REQUEST: " + p.question.slice(0, 150)) +
+      "&body=" + encodeURIComponent(body);
+  }
+  function postRequest(p) {
+    var ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 12000) : null;
+    return fetch(REQUEST_ENDPOINT.url + "/rest/v1/" + REQUEST_ENDPOINT.table, {
+      method: "POST",
+      headers: { "apikey": REQUEST_ENDPOINT.publicClient, "Content-Type": "application/json", "Prefer": "return=minimal" },
+      body: JSON.stringify(p),
+      signal: ctl ? ctl.signal : undefined,
+      keepalive: true
+    }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (r.status >= 200 && r.status < 300) return { ok: true, status: r.status };
+      return { ok: false, status: r.status, rejected: r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429 };
+    }).catch(function (e) { if (timer) clearTimeout(timer); return { ok: false, status: 0, network: true }; });
+  }
+  function enqueueOutbox(p, localId) {
+    var list = loadOutbox();
+    if (!list.some(function (x) { return x.payload.question.toLowerCase() === p.question.toLowerCase(); })) {
+      list.push({ local_id: localId, payload: p, queued_at: new Date().toISOString(), attempts: 0 });
+      saveOutbox(list);
+    }
+  }
+  var flushing = false;
+  function flushOutbox() {
+    if (flushing) return Promise.resolve();
+    var list = loadOutbox();
+    if (!list.length || (typeof navigator !== "undefined" && navigator.onLine === false)) return Promise.resolve();
+    flushing = true;
+    var remaining = [];
+    return list.reduce(function (chain, entry) {
+      return chain.then(function () {
+        return postRequest(entry.payload).then(function (res) {
+          if (!res.ok && !res.rejected) { entry.attempts = (entry.attempts || 0) + 1; remaining.push(entry); }
+        });
+      });
+    }, Promise.resolve()).then(function () { saveOutbox(remaining); flushing = false; updateOutboxNote(); },
+      function () { flushing = false; });
+  }
+  function updateOutboxNote() {
+    var n = loadOutbox().length;
+    var elx = document.getElementById("alxLibOutboxNote");
+    if (elx) elx.textContent = n ? " · " + n + " request(s) waiting to send" : "";
+  }
+  function showRequestStatus(btn, html) {
+    var host = btn.parentNode;
+    var note = host.querySelector(".alx-lib-reqnote");
+    if (!note) { note = document.createElement("div"); note.className = "alx-lib-reqnote"; note.setAttribute("role", "status"); host.appendChild(note); }
+    note.innerHTML = html;
+  }
+  function sendResearchRequest(btn, query, route, verdict, added) {
+    var p = buildPayload(query, route, verdict);
+    var local = " <span class=\"alx-lib-reqid\">(" + esc(added.item.id) + (added.deduped ? ", already open" : "") + ")</span>";
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      enqueueOutbox(p, added.item.id);
+      showRequestStatus(btn, "𓂀 Saved on this device. Your request will go to the scribes as soon as you're back online." + local);
+      updateOutboxNote();
+      return Promise.resolve("offline");
+    }
+    showRequestStatus(btn, "Sending your request to the scribes…");
+    return postRequest(p).then(function (res) {
+      if (res.ok) {
+        showRequestStatus(btn, "𓋹 <b>Your request is on its way to the scribes.</b> The Librarian's team will research it and add the answer to the Library." + local);
+        return "sent";
+      }
+      if (res.network) {
+        enqueueOutbox(p, added.item.id);
+        showRequestStatus(btn, "𓂀 The scribes couldn't be reached just now. Your request is saved and will be sent automatically." +
+          " <a class=\"alx-lib-mailto\" href=\"" + esc(mailtoHref(p)) + "\">Or send it by email</a>" + local);
+        updateOutboxNote();
+        return "queued";
+      }
+      showRequestStatus(btn, "The request couldn't be filed automatically. <a class=\"alx-lib-mailto\" href=\"" + esc(mailtoHref(p)) + "\">Send it to the scribes by email</a>" + local);
+      try { window.location.href = mailtoHref(p); } catch (e) {}
+      return "mailto";
+    });
+  }
   function jumpToPortalHall(scroll) {
     // Coordinate cleanly with portal/index.html tabs if present
     var targetTab = scroll.hall === "hall-of-systems" ? "pSystems" : "pSearch";
@@ -222,6 +347,10 @@
       "#librarian .alx-lib-cite b{color:#f5d87a;font-size:13px}",
       "#librarian .alx-lib-link{background:none;border:none;color:#f5d87a;text-decoration:underline;cursor:pointer;font-size:12px;padding:0}",
       "#librarian .alx-lib-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(212,175,55,0.2);font-size:12px;color:#b8ab8f}",
+      "#librarian .alx-lib-reqnote{margin-top:8px;padding:9px 12px;border-radius:9px;background:linear-gradient(180deg,#221a0c,#171208);border:1px solid rgba(212,175,55,0.45);color:#f5d87a;font-family:Georgia,serif;font-size:13px}",
+      "#librarian .alx-lib-reqnote b{color:#ffe9a3}",
+      "#librarian .alx-lib-reqid{color:#b8ab8f;font-family:system-ui,sans-serif;font-size:11px}",
+      "#librarian .alx-lib-mailto{color:#ffe9a3;text-decoration:underline}",
       "@media(max-width:640px){#librarian.alx-lib-root{padding:12px;border-radius:12px}#librarian .alx-lib-title{font-size:17px}#librarian .alx-lib-btn{width:100%}}"
     ].join("");
     document.head.appendChild(st);
@@ -236,7 +365,7 @@
     el.innerHTML = [
       "<div class=\"alx-lib-head\">",
       "  <div><h2 class=\"alx-lib-title\">THE ALEXANDRIAN LIBRARIAN</h2><div class=\"alx-lib-sub\">Guided navigator · " + data.scrolls.length + " offline scrolls · 12 departments · BobbyBot search-first</div></div>",
-      "  <div><span class=\"alx-lib-pill\">" + (cfg.aiEndpoint ? "Hybrid AI Hook Ready" : "100% Offline · Zero External Calls") + "</span></div>",
+      "  <div><span class=\"alx-lib-pill\">" + (cfg.aiEndpoint ? "Hybrid AI Hook Ready" : "Offline Library · Requests reach the scribes") + "</span></div>",
       "</div>",
       "<div class=\"alx-lib-paths\" id=\"alxLibPaths\"></div>",
       "<form class=\"alx-lib-form\" id=\"alxLibForm\">",
@@ -255,6 +384,9 @@
     function refreshQueueCount() {
       var q = loadBrowserQueue();
       qStatus.textContent = "Browser Research Queue: " + q.items.length + " request(s) · Flow: " + STATUS_FLOW.join(" → ");
+      var ob = document.getElementById("alxLibOutboxNote");
+      if (!ob) { ob = document.createElement("span"); ob.id = "alxLibOutboxNote"; qStatus.parentNode.insertBefore(ob, qStatus.nextSibling); }
+      updateOutboxNote();
     }
     refreshQueueCount();
     var pathsWrap = el.querySelector("#alxLibPaths");
@@ -317,9 +449,10 @@
       if (reqBtn) {
         reqBtn.addEventListener("click", function () {
           var added = addQueueItem(query, route, res.verdict);
-          reqBtn.textContent = "✓ Queued as " + added.item.id + " [" + added.item.status + "]" + (added.deduped ? " (already open)" : "");
+          reqBtn.textContent = "✓ Filed as " + added.item.id + (added.deduped ? " (already open)" : "");
           reqBtn.disabled = true;
           refreshQueueCount();
+          sendResearchRequest(reqBtn, query, route, res.verdict, added);
         });
       }
       feed.appendChild(card);
@@ -364,9 +497,15 @@
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     });
+    flushOutbox();
     return { ask: handleQuestion, getQueue: loadBrowserQueue };
   }
-  window.BobbyBotLibrarian = { mount: mount, searchScrolls: searchScrolls, getData: getData };
+  window.BobbyBotLibrarian = { mount: mount, searchScrolls: searchScrolls, getData: getData, flushOutbox: flushOutbox,
+    getOutbox: loadOutbox, mailtoHref: mailtoHref, requestEndpoint: { url: REQUEST_ENDPOINT.url, table: REQUEST_ENDPOINT.table } };
+  if (typeof window.addEventListener === "function") {
+    window.addEventListener("online", function () { flushOutbox(); });
+    setInterval(function () { flushOutbox(); }, 60000);
+  }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () { mount(); });
   } else {
