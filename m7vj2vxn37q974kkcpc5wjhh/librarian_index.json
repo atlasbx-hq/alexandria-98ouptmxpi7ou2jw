@@ -1,6 +1,6 @@
 {
   "schema": "atlasbx.librarian.index.v1",
-  "scroll_count": 1041,
+  "scroll_count": 1047,
   "departments": [
     {
       "id": "DEPT-FIN",
@@ -4847,6 +4847,30 @@
       "metric": "speed_of_service;guest_satisfaction"
     },
     {
+      "id": "KX-DEPT-GX-GLOS-22",
+      "title": "Guest Walkaway",
+      "summary": "A guest or party that leaves the restaurant or abandons an order before buying, often because of a long line or wait.",
+      "snippet": "Guest Walkaway: A prospective guest or party that leaves or abandons the purchase before ordering, commonly because the line, quoted wait, or ordering process discourages them. Example: During the Saturday lunch rush, th",
+      "content_type": "Glossary",
+      "hall": "hall-of-words",
+      "hall_label": "Hall of Words: Glossary",
+      "department": "Guest Experience",
+      "industry": "all",
+      "metric": "sales_transactions;speed_of_service"
+    },
+    {
+      "id": "KX-DEPT-GX-HOW-07",
+      "title": "How to Handle Guest Lost and Found",
+      "summary": "A consistent way for every shift and every location to secure, log, and return belongings that guests leave behind.",
+      "snippet": "Steps:\n1. Ask employees to hand any found item to the manager on duty right away. Do not search through the contents beyond what is needed to identify the item, and leave unattended items that look suspicious untouched; ",
+      "content_type": "How-To",
+      "hall": "hall-of-practice",
+      "hall_label": "Hall of Practice: How-To Guides",
+      "department": "Guest Experience",
+      "industry": "all",
+      "metric": "guest_satisfaction"
+    },
+    {
       "id": "KX-DEPT-HIR-GLOS-01",
       "title": "Job Description",
       "summary": "A written summary of a role's purpose, main responsibilities, required qualifications, schedule expectations, and reporting relationship.",
@@ -6897,6 +6921,54 @@
       "department": "Marketing",
       "industry": "all",
       "metric": "marketing_roi;sales_transactions"
+    },
+    {
+      "id": "KX-DEPT-MKT-GLOS-22",
+      "title": "User-Generated Content (UGC)",
+      "summary": "Photos, videos, and posts that guests create about a restaurant on their own, rather than content the restaurant produces.",
+      "snippet": "User-Generated Content (UGC): Photos, videos, reviews, and posts that guests create themselves about a restaurant or its food. Example: A guest posts a video of a new dessert and tags the restaurant; the manager asks the",
+      "content_type": "Glossary",
+      "hall": "hall-of-words",
+      "hall_label": "Hall of Words: Glossary",
+      "department": "Marketing",
+      "industry": "all",
+      "metric": "marketing_roi"
+    },
+    {
+      "id": "KX-DEPT-MKT-EXP-07",
+      "title": "Holdout Groups: How to Tell Whether a Promotion Really Worked",
+      "summary": "A holdout group is a randomly selected set of eligible guests who do not receive a promotion, giving the operator a comparison for measuring extra sales.",
+      "snippet": "What it is: A holdout group is a set of guests who qualify for a marketing campaign but are randomly left out of it. The rest of the eligible guests receive the offer. After the campaign, compare visits, sales, and profi",
+      "content_type": "Explainer",
+      "hall": "business-understanding",
+      "hall_label": "Business Understanding",
+      "department": "Marketing",
+      "industry": "all",
+      "metric": "marketing_roi;sales_transactions"
+    },
+    {
+      "id": "KX-DEPT-MKT-HOW-07",
+      "title": "How to Win Back Lapsed Guests",
+      "summary": "A step-by-step way to invite inactive guests back, fix the reasons they stopped visiting, and measure whether they return again.",
+      "snippet": "Steps:\n1. Define a lapsed guest using that concept's normal visit pattern. A coffee regular and a family that visits for occasional dinners should not use the same cutoff.\n2. Pull loyalty and online-order records for eli",
+      "content_type": "How-To",
+      "hall": "hall-of-practice",
+      "hall_label": "Hall of Practice: How-To Guides",
+      "department": "Marketing",
+      "industry": "all",
+      "metric": "marketing_roi;sales_transactions;guest_satisfaction"
+    },
+    {
+      "id": "KX-DEPT-MKT-CASE-01",
+      "title": "National Restaurant Association on 2027: Soft Traffic and Demand for Value and Smaller Portions",
+      "summary": "The National Restaurant Association reported going into 2027 that guests are watching what they spend and showing more interest in value meals and smaller portions.",
+      "snippet": "What happened: On December 29, 2026, the National Restaurant Association published an interview with its chief economist, Chad Moutray, about trends for 2027. He described soft traffic, interest in higher-protein and sma",
+      "content_type": "Case Study",
+      "hall": "knowledge-research",
+      "hall_label": "Knowledge Research",
+      "department": "Marketing",
+      "industry": "all",
+      "metric": "sales_transactions;average_check;food_cost_cogs"
     },
     {
       "id": "KX-DEPT-OPS-GLOS-01",
