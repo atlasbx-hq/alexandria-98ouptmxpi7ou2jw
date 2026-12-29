@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<script>if(location.protocol!=="file:" && "serviceWorker" in navigator){navigator.serviceWorker.register("/alexandria-98ouptmxpi7ou2jw/m7vj2vxn37q974kkcpc5wjhh/sw.js", {scope:"/alexandria-98ouptmxpi7ou2jw/m7vj2vxn37q974kkcpc5wjhh/", updateViaCache:"none"}).catch(()=>{});}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BobbyBot Living Organism — AtlasBX Brain Map</title>
+<style>
+:root {
+  --bg: #090806; --surface: #14110c; --surface-2: #1c1710;
+  --gold: #d4af37; --gold-hi: #f5d87a; --gold-dim: rgba(212, 175, 55, 0.28);
+  --ink: #f5efe0; --muted: #b5a88d; --emerald: #34d399; --sky: #60a5fa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(circle at 50% 0%, #1d160b 0%, var(--bg) 58%); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif; min-height: 100vh; }
+header { border-bottom: 1px solid var(--gold-dim); background: linear-gradient(180deg, rgba(28,22,12,0.96), rgba(10,9,6,0.96)); padding: 14px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 21px; letter-spacing: 0.4px; color: var(--gold-hi); }
+.brand .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.kpis { display: flex; gap: 8px; flex-wrap: wrap; }
+.kpi { background: var(--surface); border: 1px solid var(--gold-dim); border-radius: 999px; padding: 4px 11px; font-size: 12px; color: var(--gold-hi); }
+.kpi b { color: #fff; }
+.sim-bar { padding: 12px 22px; background: rgba(20, 17, 12, 0.9); border-bottom: 1px solid var(--gold-dim); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sim-bar input { flex: 1 1 240px; min-width: 200px; background: #0d0b08; border: 1px solid var(--gold-dim); border-radius: 8px; color: var(--ink); padding: 8px 12px; font: inherit; }
+.sim-bar input:focus { outline: none; border-color: var(--gold-hi); }
+.btn { background: linear-gradient(180deg, #e5c158, #b58c24); color: #141008; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 13px; }
+.btn:hover { filter: brightness(1.08); }
+.chip { background: var(--surface-2); color: var(--ink); border: 1px solid var(--gold-dim); border-radius: 999px; padding: 5px 11px; font-size: 12px; cursor: pointer; }
+.chip:hover { border-color: var(--gold-hi); color: var(--gold-hi); }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; padding: 16px 22px 20px; max-width: 1560px; margin: 0 auto; }
+@media (max-width: 980px) { .workspace { grid-template-columns: 1fr; padding: 12px; } header, .sim-bar { padding: 12px; } }
+.map-card, .panel-card { background: var(--surface); border: 1px solid var(--gold-dim); border-radius: 14px; overflow: hidden; }
+.map-head { padding: 10px 14px; border-bottom: 1px solid var(--gold-dim); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--muted); }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+#mapWrap { position: relative; width: 100%; background: radial-gradient(circle at 48% 38%, rgba(212,175,55,0.11) 0%, rgba(10,9,6,0.98) 66%); }
+svg#brainSvg { width: 100%; height: auto; display: block; touch-action: manipulation; }
+.edge { fill: none; stroke: rgba(212,175,55,0.30); stroke-width: 1.7; transition: stroke 0.25s, stroke-width 0.25s; }
+.edge.handoff { stroke-dasharray: 6 5; stroke: rgba(96,165,250,0.60); }
+.edge.library { stroke: rgba(52,211,153,0.28); }
+.edge.active { stroke: var(--gold-hi); stroke-width: 3.4; filter: drop-shadow(0 0 6px rgba(245,216,122,0.85)); }
+.node { cursor: pointer; }
+.node .ring { transition: stroke-width 0.2s, filter 0.2s; }
+.node:hover .ring { stroke: var(--gold-hi); stroke-width: 3; }
+.node.selected .ring { stroke: #fff; stroke-width: 3.2; filter: drop-shadow(0 0 10px rgba(245,216,122,0.9)); }
+.node.pulsed .ring { stroke: var(--gold-hi); stroke-width: 3.5; filter: drop-shadow(0 0 12px rgba(245,216,122,0.95)); }
+.panel-card { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.panel-card h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 18px; color: var(--gold-hi); }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 2px 8px; border-radius: 999px; background: rgba(212,175,55,0.16); border: 1px solid var(--gold-dim); color: var(--gold-hi); }
+.meta-row { font-size: 12px; color: var(--muted); }
+.sec-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--gold); margin: 0 0 6px; }
+.kw-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.kw { font-size: 11px; background: #0d0b08; border: 1px solid rgba(212,175,55,0.2); padding: 2px 7px; border-radius: 6px; color: var(--ink); }
+.conn-list, .trace-list { margin: 0; padding-left: 16px; font-size: 12px; color: var(--ink); }
+.conn-list li, .trace-list li { margin-bottom: 4px; }
+.trace-box { background: #0d0b08; border: 1px solid var(--gold-dim); border-radius: 10px; padding: 10px 12px; }
+.dept-strip { max-width: 1560px; margin: 0 auto 24px; padding: 0 22px; }
+@media (max-width: 980px) { .dept-strip { padding: 0 12px; } }
+.dept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.dept-pill { background: var(--surface); border: 1px solid var(--gold-dim); border-radius: 10px; padding: 8px 10px; cursor: pointer; transition: border-color 0.2s, transform 0.15s; }
+.dept-pill:hover { border-color: var(--gold-hi); transform: translateY(-1px); }
+.dept-pill b { display: block; font-size: 13px; color: var(--gold-hi); }
+.dept-pill span { font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>BOBBYBOT LIVING ORGANISM · BRAIN MAP</h1>
+    <div class="sub">AtlasBX Clean-Room Architecture · Generated from live bot registry &amp; Library of Alexandria</div>
+  </div>
+  <div class="kpis" id="kpiBar"></div>
+</header>
+<div class="sim-bar">
+  <input id="simInput" placeholder="Simulate any request (e.g. 'what is prime cost', 'build a store visit checklist', 'find VP ops roles')...">
+  <button class="btn" id="simBtn">Pulse Route</button>
+  <button class="chip" data-q="what is prime cost">Prime cost</button>
+  <button class="chip" data-q="build a store visit checklist">Store visit checklist</button>
+  <button class="chip" data-q="find VP ops roles">Find VP Ops roles</button>
+  <button class="chip" data-q="plan a marketing month">Marketing month</button>
+  <button class="chip" data-q="options risk management trading academy">Trading academy</button>
+</div>
+<div class="workspace">
+  <div class="map-card">
+    <div class="map-head">
+      <span>Click any node to inspect its role, routing triggers &amp; connections.</span>
+      <div class="legend">
+        <span><i class="dot" style="background:#f5d87a"></i>GRU Orchestrator</span>
+        <span><i class="dot" style="background:#d4af37"></i>Dept Chief</span>
+        <span><i class="dot" style="background:#8f6d1b"></i>Sub-Bot / Head</span>
+        <span><i class="dot" style="background:#60a5fa"></i>Pablo (Drive Handoff)</span>
+        <span><i class="dot" style="background:#34d399"></i>Library Halls</span>
+      </div>
+    </div>
+    <div id="mapWrap">
+      <svg id="brainSvg" viewBox="0 0 1120 740" role="img" aria-label="BobbyBot Living Organism Brain Map"></svg>
+    </div>
+  </div>
+  <aside class="panel-card" id="inspector">
+    <div id="nodeDetail"></div>
+    <div class="trace-box">
+      <div class="sec-title">Live Route Pulse Trace</div>
+      <div id="traceSummary" class="meta-row">Click a preset above or type a request to watch the route pulse along real edges.</div>
+      <ol id="traceSteps" class="trace-list" style="margin-top:8px"></ol>
+    </div>
+  </aside>
+</div>
+<section class="dept-strip">
+  <div class="sec-title" style="margin-bottom:8px">12-Department Routing Matrix (Click any department to pulse its route)</div>
+  <div class="dept-grid" id="deptGrid"></div>
+</section>
+<script>
+const DATA = {"schema":"atlasbx.bobbybot.registry.v1","clean_room":true,"halls_mode":"wings_fallback","total_scrolls":998,"workshop_count":319,"alexandria_agent_counts":{"total":59,"heads":7,"industry_experts":19,"metric_experts":24,"specialists":8,"head_ids":["CMP-HEAD","FNI-HEAD","IND-HEAD","KNM-HEAD","OPI-HEAD","RAV-HEAD","TEC-HEAD"]},"departments":[{"id":"DEPT-FIN","name":"Finance & Accounting","primary_chief":"ALX-CIO","sub_bot":"FNI-HEAD","keywords":["p&l","pnl","profit and loss","prime cost","ebitda","cash flow","margin","accounting","period close","balance sheet","chart of accounts","gl","unit economics","auv","roi","payback","budget","forecast","controllable profit","royalty","occupancy","rent","financial","break even","breakeven"]},{"id":"DEPT-OPS","name":"Operations","primary_chief":"ALX-CIO","sub_bot":"OPI-HEAD","keywords":["operations","store visit","checklist","avt","actual vs theoretical","food cost","cogs","labor","splh","earned hours","schedule","scheduling","throughput","speed of service","shift","opening","closing","cadence","waste","inventory","par","variance","fieldpass","multi-unit","area manager"]},{"id":"DEPT-MKT","name":"Marketing","primary_chief":"CHIEF-MKT","sub_bot":null,"keywords":["marketing","campaign","social","instagram","tiktok","content","brand","local store marketing","lsm","promotion","promo","loyalty","email campaign","launch","copywriting","landing page","ads","seo","calendar","marketing month","grand opening","flyer","messaging"]},{"id":"DEPT-HR","name":"HR & People","primary_chief":"ALX-CIO","sub_bot":null,"keywords":["hr","human resources","people","1-on-1","one-on-one","coaching","write-up","writeup","performance review","retention","turnover","culture","handbook","benefits","cobra","payroll","employee relations","engagement","scorecard"]},{"id":"DEPT-HIRE","name":"Hiring & Recruiting","primary_chief":"CHIEF-CAREER","sub_bot":null,"keywords":["hiring","hire","recruiting","recruiter","gm","general manager","vp ops","coo","role","roles","job","jobs","candidate","interview","resume","r\u00e9sum\u00e9","ats","linkedin","shortlist","pipeline","offer","salary","compensation","job description","talent","executive search"]},{"id":"DEPT-TRAIN","name":"Training & Development","primary_chief":"ALX-CIO","sub_bot":null,"keywords":["training","onboarding","development","certification","trainer","lms","mit","manager in training","curriculum","academy","trading academy","course","lesson","coaching plan","cross-train","orientation","30-60-90"]},{"id":"DEPT-CUL","name":"Culinary & Food Safety","primary_chief":"ALX-CIO","sub_bot":"OPI-HEAD","keywords":["culinary","recipe","recipes","menu","menu engineering","food safety","servsafe","haccp","temp log","temperature","allergen","health inspection","prep","portion","yield","kitchen","fryer","line check","shelf life"]},{"id":"DEPT-GUEST","name":"Guest Experience","primary_chief":"ALX-CIO","sub_bot":null,"keywords":["guest","customer","hospitality","nps","csat","review","reviews","yelp","google reviews","complaint","service recovery","mystery shop","order accuracy","wait time","dining room","drive-thru","table touch"]},{"id":"DEPT-TECH","name":"Technology & Data","primary_chief":"CHIEF-TECH","sub_bot":"TECH-FORGE","keywords":["technology","tech","data","app","software","build","code","deploy","docker","clerk","github","repo","pos","api","database","supabase","vercel","dashboard","offline","pwa","automation","script","brain map","atlas-pl","atlas-cost","portal","integration","bug","playwright"]},{"id":"DEPT-LEAD","name":"Leadership & Strategy","primary_chief":"ALX-CIO","sub_bot":"IND-HEAD","keywords":["leadership","strategy","executive","board","private equity","franchise","franchising","expansion","growth","multi-brand","portfolio","m&a","turnaround","vision","operating model","pablo","priority","competitive"]},{"id":"DEPT-LEGAL","name":"Legal & Compliance","primary_chief":"ALX-CIO","sub_bot":"RAV-HEAD","keywords":["legal","compliance","trademark","ip","clean-room","clean room","contract","lease","fdd","osha","flsa","tip credit","minor labor","alcohol","liquor","license","permit","nda","non-compete","privacy","gdpr","ada","audit"]},{"id":"DEPT-FAC","name":"Facilities & Purchasing","primary_chief":"ALX-CIO","sub_bot":"OPI-HEAD","keywords":["facilities","purchasing","procurement","vendor","supplier","distributor","broadline","sysco","us foods","rebate","contract pricing","equipment","hvac","preventive maintenance","pm","repair","r&m","capex","buildout","smallwares","packaging","supply chain"]}],"nodes":[{"id":"OWNER","name":"Bobby Musser","short_name":"Bobby","tier":"owner","role":"Owner / Principal","department":"Executive","reports_to":null,"channel":"Direct chat with GRU only","description":"Sets direction, approves irreversible/external actions, and receives unified briefings from GRU.","routes_keywords":[],"example_requests":[],"status":"active","x":540,"y":64},{"id":"LEAD-001","name":"GRU","short_name":"GRU","tier":"orchestrator","role":"Orchestrator & Chief of Staff (Single Voice to Bobby)","department":"Executive Orchestration","reports_to":"OWNER","channel":"Primary Bot Interface","description":"Intake, BobbyBot routing across 5 Chiefs and 12 Departments, search-first enforcement, and governance gatekeeper.","routes_keywords":["coordinate","status","brief","plan","priority","handoff","summary"],"example_requests":["Give me today's executive priority brief","Coordinate the portfolio refresh with Pablo"],"status":"active","x":540,"y":275},{"id":"CHIEF-CAREER","name":"GOOSE","short_name":"GOOSE","tier":"chief","role":"Career & Executive Search Chief","department":"Career & Hiring","reports_to":"LEAD-001","channel":"Internal routing + Drive handoffs with Pablo","description":"Owns executive job search (VP Ops, COO, President), GM/leader hiring playbooks, master r\u00e9sum\u00e9s, ATS audits, LinkedIn positioning, and candidate shortlists.","routes_keywords":["job","jobs","role","roles","career","resume","r\u00e9sum\u00e9","cv","ats","linkedin","interview","recruiter","hiring","hire","gm","general manager","vp ops","coo","executive search","shortlist","compensation","offer","salary","application","walkthrough pack","candidate","cover letter"],"example_requests":["Find VP Ops roles in multi-unit hospitality","I'm hiring a GM \u2014 give me the interview scorecard"],"status":"active","x":215,"y":200},{"id":"CHIEF-TECH","name":"TINKER","short_name":"TINKER","tier":"chief","role":"Chief Technology Officer & App Studio Director","department":"Technology & App Studio","reports_to":"LEAD-001","channel":"Internal routing -> App Studio (FORGE, PIXEL, PROOF, REPO KEEPER)","description":"Directs software builds, ATLAS-PL, ATLAS-COST, FieldPass / Braxton's Bird store visit app, Bobby's Beans ops HQ, GitHub repos, Docker/Clerk deployments, and automation.","routes_keywords":["build","app","software","code","deploy","docker","github","repo","clerk","checklist","fieldpass","braxton","bobbys beans","atlas-pl","atlas-cost","dashboard","ui","ux","bug","fix","test","playwright","schema","api","database","supabase","vercel","offline","pwa","automation","script","brain map","website","portal","prototype","store visit","pos","integration"],"example_requests":["Build a store visit checklist for multi-unit operators","Deploy ATLAS-PL with Clerk authentication"],"status":"active","x":845,"y":190},{"id":"CHIEF-MKT","name":"S.A.M.M.Y.","short_name":"S.A.M.M.Y.","tier":"chief","role":"Marketing & Brand Chief","department":"Marketing & Brand Growth","reports_to":"LEAD-001","channel":"Internal routing","description":"Owns brand positioning, content strategy, social campaigns, local store marketing, launch messaging, and copywriting.","routes_keywords":["marketing","brand","campaign","social","instagram","tiktok","content","copywriting","messaging","positioning","landing page","promo","promotion","newsletter","lsm","local store marketing","loyalty","launch","ad","ads","seo","flyer","audience","marketing month","grand opening"],"example_requests":["Plan a marketing month for a fast-casual chicken brand","Draft a local store marketing launch campaign"],"status":"active","x":155,"y":365},{"id":"CHIEF-TRADING","name":"STOX","short_name":"STOX","tier":"chief","role":"Trading Academy Chief","department":"Trading Academy & Market Education","reports_to":"LEAD-001","channel":"Internal routing (education only; never executes live trades)","description":"Owns trading academy curriculum, market structure explainers, options/equities education, risk management frameworks, and study drills.","routes_keywords":["trading","trade","stock","stocks","options","equities","academy","curriculum","covered call","iron condor","technical analysis","chart","position sizing","risk management","stop loss","volatility","greeks","futures","etf","market structure","stox","brokerage"],"example_requests":["Design a beginner options risk-management module for the trading academy","Explain implied volatility crush around earnings"],"status":"active","x":285,"y":500},{"id":"ALX-CIO","name":"ALEXANDRIA","short_name":"ALEXANDRIA","tier":"chief","role":"Chief Intelligence Officer & Library of Alexandria","department":"Research & Intelligence Division","reports_to":"LEAD-001","channel":"Reports to LEAD-001 only; never contacts Bobby directly","description":"Curates the Library of Alexandria (59 specialist configs: 7 dept heads, 19 industry experts, 24 metric experts, 8 specialists). Enforces search-first, source verification, and knowledge storage.","routes_keywords":["what is","explain","define","glossary","benchmark","research","study","case study","prime cost","food cost","cogs","avt","actual vs theoretical","labor","splh","ebitda","auv","same store sales","unit economics","p&l","pnl","profit","margin","metric","kpi","industry","wingstop","chipotle","starbucks","dutch bros","qsr","fast casual","franchise","how to","variance","waste","inventory","recipe","source","verify","library","food safety","haccp","guest","nps","hr","coaching","compliance","trademark","vendor","purchasing","hvac","facilities","training","onboarding"],"example_requests":["What is prime cost and what is the healthy target range?","How do I run a weekly actual vs theoretical food cost review?"],"agent_counts":{"total":59,"heads":7,"industry_experts":19,"metric_experts":24,"specialists":8,"head_ids":["CMP-HEAD","FNI-HEAD","IND-HEAD","KNM-HEAD","OPI-HEAD","RAV-HEAD","TEC-HEAD"]},"status":"active","x":785,"y":425},{"id":"TECH-FORGE","name":"FORGE","short_name":"FORGE","tier":"sub-bot","role":"Lead Full-Stack Builder","department":"App Studio (TINKER)","reports_to":"CHIEF-TECH","channel":"Dispatched by TINKER","description":"Implements features, APIs, data models, offline sync, and build pipelines.","routes_keywords":["implement","backend","api","database","sync","build","feature","pos"],"example_requests":["Implement offline photo retry queue"],"status":"active","x":985,"y":92},{"id":"TECH-PIXEL","name":"PIXEL","short_name":"PIXEL","tier":"sub-bot","role":"UI/UX & Design Engineer","department":"App Studio (TINKER)","reports_to":"CHIEF-TECH","channel":"Dispatched by TINKER","description":"Crafts responsive layouts, visual polish, accessibility, and mobile-first interfaces.","routes_keywords":["ui","ux","design","layout","mobile","css","theme","visual"],"example_requests":["Polish mobile view for store visit runner"],"status":"active","x":1035,"y":175},{"id":"TECH-PROOF","name":"PROOF","short_name":"PROOF","tier":"sub-bot","role":"QA, Security & Clean-Room Gate Auditor","department":"App Studio (TINKER)","reports_to":"CHIEF-TECH","channel":"Dispatched by TINKER","description":"Runs test suites, clean-room scans, secrets scans, accessibility checks, and release gates.","routes_keywords":["test","qa","audit","security","clean-room","verify","release gate"],"example_requests":["Run clean-room and secrets audit before GitHub push"],"status":"active","x":1035,"y":260},{"id":"TECH-REPO","name":"REPO KEEPER","short_name":"REPO KEEPER","tier":"sub-bot","role":"Git, Branching & Release Hygiene","department":"App Studio (TINKER)","reports_to":"CHIEF-TECH","channel":"Dispatched by TINKER","description":"Manages clean branches, worktrees, commit hygiene, and private AtlasBX repo pushes.","routes_keywords":["git","branch","merge","repo","commit","worktree"],"example_requests":["Prepare clean single-commit release snapshot"],"status":"active","x":965,"y":330},{"id":"FNI-HEAD","name":"Financial Intelligence Head","short_name":"FNI-HEAD","tier":"sub-bot","role":"Department Head \u2014 Financial Intelligence","department":"ALEXANDRIA","reports_to":"ALX-CIO","channel":"Dispatched by ALEXANDRIA","description":"P&L, prime cost, EBITDA, unit economics, cash flow, and financial benchmarks.","routes_keywords":["prime cost","p&l","pnl","ebitda","cash flow","margin","profit","unit economics"],"example_requests":["Benchmark store-level EBITDA and prime cost"],"status":"active","x":965,"y":405},{"id":"OPI-HEAD","name":"Operational Intelligence Head","short_name":"OPI-HEAD","tier":"sub-bot","role":"Department Head \u2014 Operational Intelligence","department":"ALEXANDRIA","reports_to":"ALX-CIO","channel":"Dispatched by ALEXANDRIA","description":"Food cost / AvT variance, labor / SPLH, food safety, purchasing, and store execution.","routes_keywords":["food cost","avt","cogs","labor","splh","waste","inventory","schedule","food safety","vendor"],"example_requests":["Diagnose actual vs theoretical food cost variance"],"status":"active","x":1025,"y":470},{"id":"IND-HEAD","name":"Industry Intelligence Head","short_name":"IND-HEAD","tier":"sub-bot","role":"Department Head \u2014 Industry Intelligence (19 Shelves)","department":"ALEXANDRIA","reports_to":"ALX-CIO","channel":"Dispatched by ALEXANDRIA","description":"Oversees 19 hospitality & restaurant category experts (chicken, coffee, pizza, QSR, fast casual, etc.).","routes_keywords":["industry","chicken","coffee","pizza","burger","qsr","fast casual","franchise","wingstop","starbucks","chipotle"],"example_requests":["Pull chicken QSR AUV and franchise benchmarks"],"status":"active","x":990,"y":540},{"id":"RAV-HEAD","name":"Research Audit & Verification Head","short_name":"RAV-HEAD","tier":"sub-bot","role":"Department Head \u2014 Verification & Source Audit","department":"ALEXANDRIA","reports_to":"ALX-CIO","channel":"Dispatched by ALEXANDRIA","description":"Enforces claim labeling, registered sources, legal/compliance verification, and zero invented benchmarks.","routes_keywords":["verify","source","citation","audit","compliance","legal","trademark"],"example_requests":["Audit public 10-K sources before storing"],"status":"active","x":895,"y":585},{"id":"KNM-HEAD","name":"Knowledge Management Head","short_name":"KNM-HEAD","tier":"sub-bot","role":"Department Head \u2014 Knowledge & Search-First","department":"ALEXANDRIA","reports_to":"ALX-CIO","channel":"Dispatched by ALEXANDRIA","description":"Runs KNM-S02 Search & Dedupe Librarian and KNM-S01 Knowledge Archivist across all Library Halls.","routes_keywords":["search","dedupe","library","glossary","scroll","archive","index"],"example_requests":["Run search-first dedupe check and store verified scroll"],"status":"active","x":765,"y":560},{"id":"EXT-PABLO","name":"Pablo","short_name":"Pablo","tier":"external","role":"External Executive Strategist (ChatGPT Partner)","department":"External Collaboration","reports_to":"OWNER","channel":"Google Drive Handoffs (00 \u2014 Master Command Center & GOOSE Handoffs)","description":"Async strategy, executive positioning, and r\u00e9sum\u00e9/portfolio partner connected through shared Google Drive handoff docs (no direct bot-to-bot API).","routes_keywords":["pablo","drive handoff","master command center","executive portfolio"],"example_requests":["Hand off executive portfolio folder to Pablo via Drive"],"status":"active","x":125,"y":86},{"id":"hall-of-records","name":"Hall of Records: Case Studies","short_name":"Case Studies","tier":"hall","role":"Library of Alexandria Hall","department":"Library of Alexandria","scroll_count":96,"description":"Library section holding 96 indexed scrolls.","x":120,"y":675},{"id":"hall-of-words","name":"Hall of Words: Glossary","short_name":"Glossary","tier":"hall","role":"Library of Alexandria Hall","department":"Library of Alexandria","scroll_count":309,"description":"Library section holding 309 indexed scrolls.","x":288,"y":675},{"id":"hall-of-understanding","name":"Hall of Understanding: Explainers","short_name":"Explainers","tier":"hall","role":"Library of Alexandria Hall","department":"Library of Alexandria","scroll_count":84,"description":"Library section holding 84 indexed scrolls.","x":456,"y":675},{"id":"hall-of-practice","name":"Hall of Practice: How-To Guides","short_name":"How-To Guides","tier":"hall","role":"Library of Alexandria Hall","department":"Library of Alexandria","scroll_count":101,"description":"Library section holding 101 indexed scrolls.","x":624,"y":675},{"id":"hall-of-systems","name":"Hall of Systems: Proven Systems","short_name":"Proven Systems","tier":"hall","role":"Library of Alexandria Hall","department":"Library of Alexandria","scroll_count":12,"description":"Library section holding 12 indexed scrolls.","x":792,"y":675},{"id":"hall-of-industries","name":"Hall of Industries","short_name":"Industries","tier":"hall","role":"Library of Alexandria Hall","department":"Library of Alexandria","scroll_count":0,"description":"Library section holding 0 indexed scrolls.","x":960,"y":675}],"connections":[{"from":"OWNER","to":"LEAD-001","kind":"command","label":"Direction & Decisions","channel":"Single Voice"},{"from":"LEAD-001","to":"CHIEF-CAREER","kind":"route","label":"Career & Hiring","channel":"BobbyBot Router"},{"from":"LEAD-001","to":"CHIEF-TECH","kind":"route","label":"Apps & Tech","channel":"BobbyBot Router"},{"from":"LEAD-001","to":"CHIEF-MKT","kind":"route","label":"Marketing & Brand","channel":"BobbyBot Router"},{"from":"LEAD-001","to":"CHIEF-TRADING","kind":"route","label":"Trading Academy","channel":"BobbyBot Router"},{"from":"LEAD-001","to":"ALX-CIO","kind":"search","label":"Search-First & 12-Dept Research","channel":"BobbyBot Router"},{"from":"CHIEF-TECH","to":"TECH-FORGE","kind":"delegate","label":"Build","channel":"App Studio"},{"from":"CHIEF-TECH","to":"TECH-PIXEL","kind":"delegate","label":"Design","channel":"App Studio"},{"from":"CHIEF-TECH","to":"TECH-PROOF","kind":"delegate","label":"QA & Clean-Room","channel":"App Studio"},{"from":"CHIEF-TECH","to":"TECH-REPO","kind":"delegate","label":"Git & Release","channel":"App Studio"},{"from":"ALX-CIO","to":"FNI-HEAD","kind":"delegate","label":"Finance","channel":"ALEXANDRIA"},{"from":"ALX-CIO","to":"OPI-HEAD","kind":"delegate","label":"Operations","channel":"ALEXANDRIA"},{"from":"ALX-CIO","to":"IND-HEAD","kind":"delegate","label":"19 Industries","channel":"ALEXANDRIA"},{"from":"ALX-CIO","to":"RAV-HEAD","kind":"delegate","label":"Verify & Legal","channel":"ALEXANDRIA"},{"from":"ALX-CIO","to":"KNM-HEAD","kind":"delegate","label":"Store & Dedupe","channel":"ALEXANDRIA"},{"from":"LEAD-001","to":"EXT-PABLO","kind":"handoff","label":"Drive: 00 \u2014 Master Command Center","channel":"Google Drive Handoff"},{"from":"CHIEF-CAREER","to":"EXT-PABLO","kind":"handoff","label":"Drive: GOOSE Handoffs","channel":"Google Drive Handoff"},{"from":"ALX-CIO","to":"hall-of-records","kind":"library","label":"Case Studies","channel":"Library Vault"},{"from":"ALX-CIO","to":"hall-of-words","kind":"library","label":"Glossary","channel":"Library Vault"},{"from":"ALX-CIO","to":"hall-of-understanding","kind":"library","label":"Explainers & Metrics","channel":"Library Vault"},{"from":"ALX-CIO","to":"hall-of-practice","kind":"library","label":"How-To Guides","channel":"Library Vault"},{"from":"ALX-CIO","to":"hall-of-systems","kind":"library","label":"Proven Systems","channel":"Library Vault"},{"from":"ALX-CIO","to":"hall-of-industries","kind":"library","label":"19 Industry Shelves","channel":"Library Vault"},{"from":"CHIEF-TECH","to":"hall-of-systems","kind":"library","label":"Publishes Proven Systems","channel":"Systems Catalog"}]};
+const NS = "http://www.w3.org/2000/svg";
+const nodesById = Object.fromEntries(DATA.nodes.map(function(n){ return [n.id, n]; }));
+const svg = document.getElementById("brainSvg");
+document.getElementById("kpiBar").innerHTML = [
+  "<span class=\"kpi\"><b>" + DATA.nodes.filter(function(n){return n.tier !== "hall";}).length + "</b> Active Nodes</span>",
+  "<span class=\"kpi\"><b>" + DATA.departments.length + "</b> Departments</span>",
+  "<span class=\"kpi\"><b>" + DATA.alexandria_agent_counts.total + "</b> Alexandria Configs</span>",
+  "<span class=\"kpi\"><b>" + DATA.total_scrolls + "</b> Indexed Scrolls</span>",
+  "<span class=\"kpi\"><b>Clean-Room</b> Verified</span>"
+].join("");
+function el(tag, attrs, text) {
+  var e = document.createElementNS(NS, tag);
+  attrs = attrs || {};
+  Object.keys(attrs).forEach(function(k){ e.setAttribute(k, attrs[k]); });
+  if (text !== undefined && text !== null) e.textContent = text;
+  return e;
+}
+var defs = el("defs");
+defs.innerHTML = "<radialGradient id=\"gruGlow\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0%\" stop-color=\"#f5d87a\" stop-opacity=\"0.34\"/><stop offset=\"100%\" stop-color=\"#d4af37\" stop-opacity=\"0\"/></radialGradient>";
+svg.appendChild(defs);
+svg.appendChild(el("rect", {x: 34, y: 626, width: 1052, height: 96, rx: 14, fill: "rgba(20,17,12,0.9)", stroke: "rgba(212,175,55,0.34)", "stroke-width": 1.2}));
+svg.appendChild(el("text", {x: 560, y: 644, "text-anchor": "middle", fill: "#d4af37", "font-size": 11, "font-weight": 700, "letter-spacing": 1.5}, "LIBRARY OF ALEXANDRIA VAULT · 6 HALLS (" + DATA.total_scrolls + " SCROLLS · WORKSHOP ARCHIVE: " + DATA.workshop_count + ")"));
+var gru = nodesById["LEAD-001"];
+svg.appendChild(el("circle", {cx: gru.x, cy: gru.y, r: 96, fill: "url(#gruGlow)"}));
+var edgeLayer = el("g", {id: "edgeLayer"});
+var edgeEls = {};
+DATA.connections.forEach(function(c, idx){
+  var a = nodesById[c.from], b = nodesById[c.to];
+  if (!a || !b) return;
+  var mx = (a.x + b.x) / 2;
+  var my = (a.y + b.y) / 2 - (c.kind === "handoff" ? 28 : 10);
+  var d = "M " + a.x + " " + a.y + " Q " + mx + " " + my + " " + b.x + " " + b.y;
+  var path = el("path", {d: d, "class": "edge " + c.kind, id: "edge-" + idx});
+  edgeLayer.appendChild(path);
+  edgeEls[c.from + "->" + c.to] = path;
+  edgeEls[c.to + "->" + c.from] = path;
+});
+svg.appendChild(edgeLayer);
+var pulseLayer = el("g", {id: "pulseLayer"});
+svg.appendChild(pulseLayer);
+var nodeLayer = el("g", {id: "nodeLayer"});
+var nodeEls = {};
+function nodeStyle(n) {
+  if (n.tier === "orchestrator") return {r: 44, fill: "#231b0c", stroke: "#f5d87a", sw: 3, tc: "#f5d87a"};
+  if (n.tier === "owner") return {r: 30, fill: "#1b1610", stroke: "#fff2c6", sw: 2.4, tc: "#ffffff"};
+  if (n.tier === "chief") return {r: 41, fill: "#1b150b", stroke: "#d4af37", sw: 2.4, tc: "#f5d87a"};
+  if (n.tier === "external") return {r: 35, fill: "#0e1726", stroke: "#60a5fa", sw: 2.2, tc: "#93c5fd"};
+  if (n.tier === "hall") return {r: 0, fill: "#111914", stroke: "#34d399", sw: 1.5, tc: "#a7f3d0"};
+  return {r: 28, fill: "#16120d", stroke: "#8f6d1b", sw: 1.8, tc: "#e8dec6"};
+}
+DATA.nodes.forEach(function(n){
+  var g = el("g", {"class": "node", "data-id": n.id, tabindex: 0});
+  var st = nodeStyle(n);
+  if (n.tier === "hall") {
+    g.appendChild(el("rect", {x: n.x - 74, y: n.y - 20, width: 148, height: 48, rx: 10, fill: st.fill, stroke: st.stroke, "stroke-width": st.sw, "class": "ring"}));
+    g.appendChild(el("text", {x: n.x, y: n.y - 2, "text-anchor": "middle", fill: st.tc, "font-size": 11.5, "font-weight": 700}, n.short_name));
+    g.appendChild(el("text", {x: n.x, y: n.y + 15, "text-anchor": "middle", fill: "#b5a88d", "font-size": 10.5}, (n.id === "hall-of-industries" ? "19 shelves" : (n.scroll_count + " scrolls"))));
+  } else {
+    if (n.tier === "orchestrator") {
+      g.appendChild(el("circle", {cx: n.x, cy: n.y, r: st.r + 8, fill: "none", stroke: "rgba(245,216,122,0.45)", "stroke-dasharray": "4 4", "stroke-width": 1.3}));
+    }
+    g.appendChild(el("circle", {cx: n.x, cy: n.y, r: st.r, fill: st.fill, stroke: st.stroke, "stroke-width": st.sw, "class": "ring"}));
+    g.appendChild(el("text", {x: n.x, y: n.y + (n.tier === "sub-bot" ? 3 : -1), "text-anchor": "middle", fill: st.tc, "font-size": n.tier === "orchestrator" ? 15 : n.tier === "chief" ? 11.5 : 8.8, "font-weight": 700}, n.short_name));
+    if (n.tier !== "sub-bot") {
+      var subLbl = n.tier === "orchestrator" ? "LEAD-001" : n.tier === "external" ? "Drive Handoff" : n.id.replace("CHIEF-", "");
+      g.appendChild(el("text", {x: n.x, y: n.y + 14, "text-anchor": "middle", fill: "#b5a88d", "font-size": 9.5}, subLbl));
+    }
+  }
+  g.addEventListener("click", function(){ selectNode(n.id); });
+  g.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") selectNode(n.id); });
+  nodeLayer.appendChild(g);
+  nodeEls[n.id] = g;
+});
+svg.appendChild(nodeLayer);
+function selectNode(id) {
+  Object.values(nodeEls).forEach(function(el){ el.classList.remove("selected"); });
+  if (nodeEls[id]) nodeEls[id].classList.add("selected");
+  var n = nodesById[id];
+  if (!n) return;
+  var conns = DATA.connections.filter(function(c){ return c.from === id || c.to === id; });
+  var kws = (n.routes_keywords || []).slice(0, 12);
+  var html = "<div style=\"display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap\"><h2>" + n.name + "</h2><span class=\"badge\">" + n.tier + "</span></div>";
+  html += "<div class=\"meta-row\">" + n.id + " · " + n.role + "</div>";
+  html += "<p style=\"margin:8px 0 0;font-size:13px\">" + n.description + "</p>";
+  if (n.channel) html += "<div class=\"meta-row\" style=\"margin-top:6px\"><b style=\"color:#f5d87a\">Channel:</b> " + n.channel + "</div>";
+  if (kws.length) html += "<div style=\"margin-top:10px\"><div class=\"sec-title\">Routes Here On</div><div class=\"kw-list\">" + kws.map(function(k){ return "<span class=\"kw\">" + k + "</span>"; }).join("") + "</div></div>";
+  if (conns.length) html += "<div style=\"margin-top:10px\"><div class=\"sec-title\">Connections (" + conns.length + ")</div><ul class=\"conn-list\">" + conns.map(function(c){ var other = c.from === id ? ("→ " + (nodesById[c.to] ? nodesById[c.to].short_name : c.to)) : ("← " + (nodesById[c.from] ? nodesById[c.from].short_name : c.from)); return "<li><b>" + other + "</b>: " + c.label + "</li>"; }).join("") + "</ul></div>";
+  document.getElementById("nodeDetail").innerHTML = html;
+}
+function computeRoute(query) {
+  var ql = query.toLowerCase();
+  var bestDept = DATA.departments[1], bestDeptScore = 0;
+  DATA.departments.forEach(function(d){
+    var sc = 0;
+    d.keywords.forEach(function(k){ if (ql.indexOf(k) !== -1) sc += k.indexOf(" ") !== -1 ? 2.2 : 1.2; });
+    if (sc > bestDeptScore) { bestDeptScore = sc; bestDept = d; }
+  });
+  var chiefs = ["CHIEF-CAREER", "CHIEF-TECH", "CHIEF-MKT", "CHIEF-TRADING", "ALX-CIO"];
+  var bestChief = bestDept.primary_chief || "ALX-CIO", bestChiefScore = 0;
+  chiefs.forEach(function(cid){
+    var b = nodesById[cid];
+    var sc = cid === bestDept.primary_chief ? 1.4 : 0;
+    (b.routes_keywords || []).forEach(function(k){ if (ql.indexOf(k) !== -1) sc += k.indexOf(" ") !== -1 ? 2.0 : 1.2; });
+    if (sc > bestChiefScore) { bestChiefScore = sc; bestChief = cid; }
+  });
+  var subBots = DATA.nodes.filter(function(n){ return n.reports_to === bestChief && n.tier === "sub-bot"; });
+  var sub = subBots.find(function(sb){ return (sb.routes_keywords || []).some(function(k){ return ql.indexOf(k) !== -1; }); }) || subBots.find(function(sb){ return sb.id === bestDept.sub_bot; }) || null;
+  var hall = "hall-of-understanding";
+  if (ql.indexOf("checklist") !== -1 || ql.indexOf("fieldpass") !== -1 || ql.indexOf("app") !== -1 || ql.indexOf("build") !== -1) hall = "hall-of-systems";
+  else if (ql.indexOf("wingstop") !== -1 || ql.indexOf("chicken") !== -1 || ql.indexOf("coffee") !== -1 || ql.indexOf("case") !== -1) hall = "hall-of-records";
+  else if (ql.indexOf("how to") !== -1 || ql.indexOf("guide") !== -1) hall = "hall-of-practice";
+  var path = ["OWNER", "LEAD-001", "ALX-CIO", hall, "LEAD-001"];
+  if (bestChief !== "ALX-CIO") path.push(bestChief);
+  if (sub) path.push(sub.id);
+  if (bestChief === "CHIEF-CAREER" || ql.indexOf("pablo") !== -1) path.push("EXT-PABLO");
+  path.push("OWNER");
+  return {dept: bestDept, chief: nodesById[bestChief], sub: sub, hall: nodesById[hall], path: path};
+}
+function animatePulse(query) {
+  if (!query || !query.trim()) return;
+  var r = computeRoute(query);
+  pulseLayer.innerHTML = "";
+  Object.values(edgeEls).forEach(function(e){ e.classList.remove("active"); });
+  Object.values(nodeEls).forEach(function(n){ n.classList.remove("pulsed"); });
+  var steps = [];
+  for (var i = 0; i < r.path.length - 1; i++) {
+    if (r.path[i] !== r.path[i+1]) steps.push([r.path[i], r.path[i+1]]);
+  }
+  document.getElementById("traceSummary").innerHTML = "<b style=\"color:#f5d87a\">\"" + query + "\"</b><br>Dept: <b>" + r.dept.name + "</b> · Owner: <b>" + r.chief.name + "</b>" + (r.sub ? (" → " + r.sub.short_name) : "");
+  document.getElementById("traceSteps").innerHTML = steps.map(function(st){
+    return "<li><b>" + (nodesById[st[0]] ? nodesById[st[0]].short_name : st[0]) + "</b> → <b>" + (nodesById[st[1]] ? nodesById[st[1]].short_name : st[1]) + "</b></li>";
+  }).join("");
+  selectNode(r.chief.id);
+  steps.forEach(function(st, idx){
+    setTimeout(function(){
+      var edge = edgeEls[st[0] + "->" + st[1]];
+      if (edge) edge.classList.add("active");
+      if (nodeEls[st[0]]) nodeEls[st[0]].classList.add("pulsed");
+      if (nodeEls[st[1]]) nodeEls[st[1]].classList.add("pulsed");
+      var na = nodesById[st[0]], nb = nodesById[st[1]];
+      if (!na || !nb) return;
+      var orb = el("circle", {cx: na.x, cy: na.y, r: 7, fill: "#f5d87a", stroke: "#fff", "stroke-width": 1.5});
+      pulseLayer.appendChild(orb);
+      var start = performance.now(), dur = 400;
+      function frame(now) {
+        var t = Math.min(1, (now - start) / dur);
+        orb.setAttribute("cx", na.x + (nb.x - na.x) * t);
+        orb.setAttribute("cy", na.y + (nb.y - na.y) * t);
+        if (t < 1) requestAnimationFrame(frame); else orb.remove();
+      }
+      requestAnimationFrame(frame);
+    }, idx * 350);
+  });
+}
+document.getElementById("simBtn").addEventListener("click", function(){ animatePulse(document.getElementById("simInput").value); });
+document.getElementById("simInput").addEventListener("keydown", function(e){ if (e.key === "Enter") animatePulse(e.target.value); });
+document.querySelectorAll(".chip").forEach(function(btn){
+  btn.addEventListener("click", function(){ document.getElementById("simInput").value = btn.dataset.q; animatePulse(btn.dataset.q); });
+});
+document.getElementById("deptGrid").innerHTML = DATA.departments.map(function(d){
+  var chiefName = nodesById[d.primary_chief] ? nodesById[d.primary_chief].name : d.primary_chief;
+  return "<div class=\"dept-pill\" data-q=\"" + d.name + " " + d.keywords[0] + "\"><b>" + d.name + "</b><span>" + d.id + " · Chief: " + chiefName + "</span></div>";
+}).join("");
+document.querySelectorAll(".dept-pill").forEach(function(p){
+  p.addEventListener("click", function(){ document.getElementById("simInput").value = p.dataset.q; animatePulse(p.dataset.q); window.scrollTo({top: 0, behavior: "smooth"}); });
+});
+selectNode("LEAD-001");
+</script>
+</body>
+</html>
