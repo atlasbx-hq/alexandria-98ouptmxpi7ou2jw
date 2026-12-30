@@ -1,6 +1,6 @@
 {
   "schema": "atlasbx.librarian.index.v1",
-  "scroll_count": 1058,
+  "scroll_count": 1066,
   "departments": [
     {
       "id": "DEPT-FIN",
@@ -7101,6 +7101,102 @@
       "department": "Marketing",
       "industry": "all",
       "metric": "sales_transactions;average_check;food_cost_cogs"
+    },
+    {
+      "id": "KX-DEPT-MKT-GLOS-23",
+      "title": "Marketing Plan",
+      "summary": "A marketing plan is a written set of goals, actions, budgets, and owners for bringing guests in and getting them to come back.",
+      "snippet": "Marketing Plan: A marketing plan is a written set of goals, actions, budgets, and owners for bringing guests in and getting them to come back. It names the guests you want, the reason they should choose you, the channels",
+      "content_type": "Glossary",
+      "hall": "hall-of-words",
+      "hall_label": "Hall of Words: Glossary",
+      "department": "Marketing",
+      "industry": "all",
+      "metric": "marketing_roi;sales_transactions"
+    },
+    {
+      "id": "KX-DEPT-MKT-GLOS-24",
+      "title": "Campaign Brief",
+      "summary": "A campaign brief is a short document that tells everyone working on one marketing campaign who it is for, what it says, when it runs, and how success will be measured.",
+      "snippet": "Campaign Brief: A campaign brief is a short document that tells everyone working on one marketing campaign who it is for, what it says, when it runs, and how success will be measured. Write it before ordering signs, reco",
+      "content_type": "Glossary",
+      "hall": "hall-of-words",
+      "hall_label": "Hall of Words: Glossary",
+      "department": "Marketing",
+      "industry": "all",
+      "metric": "marketing_roi;sales_transactions"
+    },
+    {
+      "id": "KX-DEPT-MKT-GLOS-25",
+      "title": "Marketing Calendar",
+      "summary": "A marketing calendar is a shared schedule showing when each campaign and promotion starts and ends, along with the deadlines for preparing it.",
+      "snippet": "Marketing Calendar: A marketing calendar is a shared schedule showing when each campaign and promotion starts and ends, along with the deadlines for preparing it. It includes preparation, supply orders, staff training, a",
+      "content_type": "Glossary",
+      "hall": "hall-of-words",
+      "hall_label": "Hall of Words: Glossary",
+      "department": "Marketing",
+      "industry": "all",
+      "metric": "marketing_roi;sales_transactions"
+    },
+    {
+      "id": "KX-DEPT-MKT-GLOS-26",
+      "title": "Incremental Sales",
+      "summary": "Incremental sales are the sales a campaign adds beyond what the business would have expected without it.",
+      "snippet": "Incremental Sales: Incremental sales are the sales a campaign adds beyond what the business would have expected without it. Count sales at the store or brand level. A promoted item can sell well because guests switched t",
+      "content_type": "Glossary",
+      "hall": "hall-of-words",
+      "hall_label": "Hall of Words: Glossary",
+      "department": "Marketing",
+      "industry": "all",
+      "metric": "marketing_roi;sales_transactions"
+    },
+    {
+      "id": "KX-DEPT-MKT-EXP-08",
+      "title": "Marketing Planning and Campaigns: What They Are and Why They Matter",
+      "summary": "Marketing planning decides which guests you want to reach, which campaigns you will run, and how you will measure the result. It keeps marketing spending tied to what the stores can deliver and what the business earns.",
+      "snippet": "What it is: Marketing planning turns a business goal into a short list of campaigns. For each quarter, pick the guest behavior you want to change, such as more weekday lunch visits or more repeat orders. Write a campaign",
+      "content_type": "Explainer",
+      "hall": "business-understanding",
+      "hall_label": "Business Understanding",
+      "department": "Marketing",
+      "industry": "all",
+      "metric": "marketing_roi;sales_transactions"
+    },
+    {
+      "id": "KX-DEPT-MKT-HOW-08",
+      "title": "How to Build a Quarterly Marketing Plan and Launch a Restaurant Campaign",
+      "summary": "Build a quarterly marketing plan from your store results, then turn each priority into a campaign the stores are ready to run.",
+      "snippet": "Steps:\n1. Review the last quarter by store and daypart: transactions, net sales, average check, food cost, and labor. Use ATLAS-PL (SYS-004) to compare store and brand P&L results.\n2. Choose one or two priorities for the",
+      "content_type": "How-To",
+      "hall": "hall-of-practice",
+      "hall_label": "Hall of Practice: How-To Guides",
+      "department": "Marketing",
+      "industry": "all",
+      "metric": "marketing_roi;sales_transactions"
+    },
+    {
+      "id": "KX-DEPT-MKT-HOW-09",
+      "title": "How to Run a Post-Campaign Review",
+      "summary": "Review a finished marketing campaign to decide whether to repeat it, change it, or stop it, based on profit and store results.",
+      "snippet": "Steps:\n1. Wait until any redemption period has ended, or note which free items and discounts are still outstanding.\n2. Pull the baseline you recorded before launch and the same measures for the campaign period: total tra",
+      "content_type": "How-To",
+      "hall": "hall-of-practice",
+      "hall_label": "Hall of Practice: How-To Guides",
+      "department": "Marketing",
+      "industry": "all",
+      "metric": "marketing_roi;sales_transactions"
+    },
+    {
+      "id": "KX-DEPT-MKT-CASE-02",
+      "title": "Taco Bell's 2024 Cantina Chicken Launch: A Staged Campaign to Grow Daytime Visits",
+      "summary": "In March 2024, Taco Bell launched Cantina Chicken with early access for loyalty members and a later nationwide launch to attract more daytime guests.",
+      "snippet": "What happened: On March 14, 2024, Taco Bell announced its Cantina Chicken menu, saying it wanted to challenge its association with late-night eating and offer more during the day. Taco Bell Rewards members got early acce",
+      "content_type": "Case Study",
+      "hall": "knowledge-research",
+      "hall_label": "Knowledge Research",
+      "department": "Marketing",
+      "industry": "all",
+      "metric": "marketing_roi;sales_transactions"
     },
     {
       "id": "KX-DEPT-OPS-GLOS-01",
