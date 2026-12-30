@@ -1,6 +1,6 @@
 {
   "schema": "atlasbx.librarian.index.v1",
-  "scroll_count": 1047,
+  "scroll_count": 1058,
   "departments": [
     {
       "id": "DEPT-FIN",
@@ -3599,6 +3599,66 @@
       "metric": "none"
     },
     {
+      "id": "KX-DEPT-DES-GLOS-31",
+      "title": "Brand Noun Process",
+      "summary": "A discovery method popularized by logo designer Allan Peters in which the client and designer agree on 15 to 20 concrete, drawable nouns before sketching a brand mark.",
+      "snippet": "Brand Noun Process: A discovery method popularized by logo designer Allan Peters in which the client and designer agree on 15 to 20 concrete, drawable nouns before sketching a brand mark. Adjectives and verbs such as tru",
+      "content_type": "Glossary",
+      "hall": "hall-of-words",
+      "hall_label": "Hall of Words: Glossary",
+      "department": "Design & Brand",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
+      "id": "KX-DEPT-DES-GLOS-32",
+      "title": "Responsive Logo Set",
+      "summary": "A coordinated family of logo lockups—primary, horizontal, stacked, wordmark-only, standalone brand mark, and optically simplified 16px favicon—designed to stay legible at every size.",
+      "snippet": "Responsive Logo Set: A coordinated family of logo lockups—primary, horizontal, stacked, wordmark-only, standalone brand mark, and optically simplified 16px favicon—designed to stay legible at every size. Rather than shri",
+      "content_type": "Glossary",
+      "hall": "hall-of-words",
+      "hall_label": "Hall of Words: Glossary",
+      "department": "Design & Brand",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
+      "id": "KX-DEPT-DES-GLOS-33",
+      "title": "Negative Space Mark",
+      "summary": "A logo technique that uses the empty background area inside or between drawn shapes to reveal a second letter, symbol, or brand story.",
+      "snippet": "Negative Space Mark: A logo technique that uses the empty background area inside or between drawn shapes to reveal a second letter, symbol, or brand story. When grounded in real brand nouns and clean geometry, negative s",
+      "content_type": "Glossary",
+      "hall": "hall-of-words",
+      "hall_label": "Hall of Words: Glossary",
+      "department": "Design & Brand",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
+      "id": "KX-DEPT-DES-EXP-07",
+      "title": "Brand Identity Systems: From Mark to Full Kit",
+      "summary": "How a black-and-white brand mark expands into a complete, token-driven brand kit covering responsive logos, color, typography, patterns, and applications.",
+      "snippet": "What it is: A brand identity system is the complete visual language built around a brand mark so every touchpoint looks unmistakably unified. It starts with a simple, unique, and memorable mark proven in pure black and w",
+      "content_type": "Explainer",
+      "hall": "business-understanding",
+      "hall_label": "Business Understanding",
+      "department": "Design & Brand",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
+      "id": "KX-DEPT-DES-HOW-08",
+      "title": "How to Build a Full Brand Kit",
+      "summary": "A step-by-step workflow for taking a brand from discovery and Brand Nouns through black-and-white mark validation, responsive logos, color and type tokens, and guidelines.",
+      "snippet": "Building a durable brand kit starts with client alignment on 15 to 20 concrete Brand Nouns before sketching 50 to 100 rough concepts and narrowing to 15 pure black-and-white vector marks. Every finalist must pass seven h",
+      "content_type": "How-To",
+      "hall": "hall-of-practice",
+      "hall_label": "Hall of Practice: How-To Guides",
+      "department": "Design & Brand",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
       "id": "KX-DEPT-FAC-GLOS-01",
       "title": "Purchase Order (PO)",
       "summary": "A document issued to a vendor authorizing a purchase and specifying items, quantities, prices, and delivery details.",
@@ -5327,6 +5387,30 @@
       "metric": "leadership_development"
     },
     {
+      "id": "KX-DEPT-HIR-HOW-08",
+      "title": "How to Check Candidate References",
+      "summary": "A consistent reference-check process that verifies a finalist's past work and gives the hiring manager specific evidence against the job scorecard.",
+      "snippet": "Steps:\n1. Decide in advance which roles require reference checks, and run them for finalists near the end of the process. Use the same process for candidates competing for the same role.\n2. Get the candidate's permission",
+      "content_type": "How-To",
+      "hall": "hall-of-practice",
+      "hall_label": "Hall of Practice: How-To Guides",
+      "department": "Hiring & Recruiting",
+      "industry": "all",
+      "metric": "employee_retention"
+    },
+    {
+      "id": "KX-DEPT-HIR-HOW-09",
+      "title": "How to Tell Candidates They Were Not Selected",
+      "summary": "How to close the loop promptly and respectfully with candidates who will not move forward, while keeping a clear record and a door open for future roles.",
+      "snippet": "Steps:\n1. Record the job-related reason for the decision against the hiring scorecard before contacting candidates. Do not tell candidates about another applicant.\n2. Check whether the decision was based on a background ",
+      "content_type": "How-To",
+      "hall": "hall-of-practice",
+      "hall_label": "Hall of Practice: How-To Guides",
+      "department": "Hiring & Recruiting",
+      "industry": "all",
+      "metric": "employee_retention"
+    },
+    {
       "id": "KX-DEPT-HR-GLOS-01",
       "title": "Onboarding",
       "summary": "The structured process of welcoming a new hire, completing required paperwork, introducing the culture and standards, and supporting them through their first weeks and months.",
@@ -5733,6 +5817,54 @@
       "department": "HR & People",
       "industry": "all",
       "metric": "none"
+    },
+    {
+      "id": "KX-DEPT-HR-GLOS-23",
+      "title": "No-Call, No-Show",
+      "summary": "A no-call, no-show happens when an employee misses a scheduled shift without telling a manager beforehand.",
+      "snippet": "No-Call, No-Show: A scheduled shift that an employee misses without notifying the manager in advance, unlike a call-out, where the employee gives notice that they cannot work. Example: A line cook scheduled for the 4 p.m",
+      "content_type": "Glossary",
+      "hall": "hall-of-words",
+      "hall_label": "Hall of Words: Glossary",
+      "department": "HR & People",
+      "industry": "all",
+      "metric": "employee_retention"
+    },
+    {
+      "id": "KX-DEPT-HR-EXP-07",
+      "title": "Absenteeism and Tardiness: What They Are and How to Address Them",
+      "summary": "Absenteeism is a pattern of unplanned or unexcused absences, and tardiness is repeatedly arriving late. Both leave other employees covering the gap.",
+      "snippet": "What it is: Absenteeism is a pattern of missed work, usually unplanned or without an accepted excuse. Tardiness is arriving after the scheduled start time. Managers track each one separately from approved time off, sched",
+      "content_type": "Explainer",
+      "hall": "business-understanding",
+      "hall_label": "Business Understanding",
+      "department": "HR & People",
+      "industry": "all",
+      "metric": "employee_retention;labor_cost"
+    },
+    {
+      "id": "KX-DEPT-HR-HOW-07",
+      "title": "How to Offboard a Departing Employee",
+      "summary": "A consistent closing process for resignations and terminations that covers the handover, final pay, company property, and system access.",
+      "snippet": "Steps:\n1. Confirm the last day of work and the type of separation with HR or the area manager. For a termination, get the required approval before speaking with the employee, and review any recent complaints, leave, or a",
+      "content_type": "How-To",
+      "hall": "hall-of-practice",
+      "hall_label": "Hall of Practice: How-To Guides",
+      "department": "HR & People",
+      "industry": "all",
+      "metric": "operational_compliance;employee_retention"
+    },
+    {
+      "id": "KX-DEPT-HR-CASE-01",
+      "title": "Sixteen States Raise Minimum Wages on January 1, 2027",
+      "summary": "Minimum wages rise in 16 states on January 1, 2027, and some cities and counties also have increases, so multi-unit operators need to check pay rates store by store.",
+      "snippet": "The Economic Policy Institute (EPI) reported on November 20, 2026 that 16 states will raise their minimum wages on January 1, 2027. EPI also said 50 cities and counties will raise their minimum wages. EPI estimates that ",
+      "content_type": "Case Study",
+      "hall": "knowledge-research",
+      "hall_label": "Knowledge Research",
+      "department": "HR & People",
+      "industry": "all",
+      "metric": "labor_cost;prime_cost"
     },
     {
       "id": "KX-DEPT-LEAD-GLOS-01",
