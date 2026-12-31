@@ -1,6 +1,6 @@
 {
   "schema": "atlasbx.librarian.index.v1",
-  "scroll_count": 1066,
+  "scroll_count": 1076,
   "departments": [
     {
       "id": "DEPT-FIN",
@@ -3083,6 +3083,42 @@
       "metric": "operational_compliance"
     },
     {
+      "id": "KX-DEPT-CUL-HOW-10",
+      "title": "How to Handle a Food Recall",
+      "summary": "How to pull recalled food from service quickly, check every location, and keep a record of what was done.",
+      "snippet": "Steps:\n1. Read the recall notice from the supplier, manufacturer, or public health agency, and record the product, brand, package size, lot codes, and dates it names.\n2. Stop using the affected product immediately. If yo",
+      "content_type": "How-To",
+      "hall": "hall-of-practice",
+      "hall_label": "Hall of Practice: How-To Guides",
+      "department": "Culinary & Food Safety",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
+      "id": "KX-DEPT-CUL-EXP-09",
+      "title": "Employee Illness and Food Safety: What It Is and Why It Matters",
+      "summary": "Employees who are sick can spread illness through food, so every manager needs a clear process for reporting symptoms, changing duties, and returning to work.",
+      "snippet": "What it is: An employee illness procedure sets out how food workers report symptoms and diagnoses, and how the manager in charge responds. Symptoms that call for action include vomiting, diarrhea, jaundice, sore throat w",
+      "content_type": "Explainer",
+      "hall": "business-understanding",
+      "hall_label": "Business Understanding",
+      "department": "Culinary & Food Safety",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
+      "id": "KX-DEPT-CUL-HOW-11",
+      "title": "How to Manage and Change Fryer Oil",
+      "summary": "How to keep fryer oil in good condition, protect food quality, and change used oil safely.",
+      "snippet": "Steps:\n1. Fill each fryer with the specified oil, staying within the manufacturer's fill lines, and keep separate fryers or oil for products that must be separated for allergen control.\n2. During service, skim crumbs and",
+      "content_type": "How-To",
+      "hall": "hall-of-practice",
+      "hall_label": "Hall of Practice: How-To Guides",
+      "department": "Culinary & Food Safety",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
       "id": "KX-DEPT-DES-GLOS-01",
       "title": "Kerning",
       "summary": "The adjustment of space between a specific pair of letters so the spacing looks even. Tracking, by contrast, changes the spacing across a whole run of text.",
@@ -3654,6 +3690,42 @@
       "content_type": "How-To",
       "hall": "hall-of-practice",
       "hall_label": "Hall of Practice: How-To Guides",
+      "department": "Design & Brand",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
+      "id": "KX-DEPT-DES-GLOS-34",
+      "title": "Derived Brand Symbol",
+      "summary": "A compact standalone symbol cut directly from an existing wordmark or logo's own geometry, used where the full name will not fit, rather than a newly invented icon.",
+      "snippet": "Derived Brand Symbol: A compact standalone symbol cut directly from an existing wordmark or logo's own geometry, used where the full name will not fit, rather than a newly invented icon. Example: Visa's 2026 refresh by B",
+      "content_type": "Glossary",
+      "hall": "hall-of-words",
+      "hall_label": "Hall of Words: Glossary",
+      "department": "Design & Brand",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
+      "id": "KX-DEPT-DES-GLOS-35",
+      "title": "Hero Graphic Device",
+      "summary": "A signature shape lifted from a logo's structure (a band, arc, or stroke) and used as a container for headlines, images, and the logo across every application.",
+      "snippet": "Hero Graphic Device: A signature shape lifted from a logo's structure (a band, arc, or stroke) and used as a container for headlines, images, and the logo across every application. Example: Visa's 2026 identity uses a ba",
+      "content_type": "Glossary",
+      "hall": "hall-of-words",
+      "hall_label": "Hall of Words: Glossary",
+      "department": "Design & Brand",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
+      "id": "KX-DEPT-DES-GLOS-36",
+      "title": "Profile Header Safe Zone",
+      "summary": "The area of a social profile banner that stays visible after platform crops and overlays such as the avatar and buttons. Logos and text belong only inside it.",
+      "snippet": "Profile Header Safe Zone: The area of a social profile banner that stays visible after platform crops and overlays such as the avatar and buttons. Logos and text belong only inside it. Example: Since December 16, 2026, X",
+      "content_type": "Glossary",
+      "hall": "hall-of-words",
+      "hall_label": "Hall of Words: Glossary",
       "department": "Design & Brand",
       "industry": "all",
       "metric": "none"
@@ -4509,6 +4581,18 @@
       "department": "Finance & Accounting",
       "industry": "all",
       "metric": "pl_analysis;ebitda_profitability"
+    },
+    {
+      "id": "KX-DEPT-FIN-CASE-01",
+      "title": "U.S. Restaurant Bankruptcies Reach a Reported High in 2026",
+      "summary": "CNBC reported on December 30, 2026 that restaurant bankruptcy filings reached the highest level recorded by BankruptcyData since it began tracking them in 2018, as weaker traffic met higher costs and maturing debt.",
+      "snippet": "CNBC reported on December 30, 2026 that restaurant bankruptcies hit a record high in 2026, citing BankruptcyData. The article pointed to softer traffic from budget-conscious diners, rising labor and other costs, and diff",
+      "content_type": "Case Study",
+      "hall": "knowledge-research",
+      "hall_label": "Knowledge Research",
+      "department": "Finance & Accounting",
+      "industry": "all",
+      "metric": "cash_flow"
     },
     {
       "id": "KX-DEPT-GX-GLOS-01",
@@ -8397,6 +8481,42 @@
       "department": "Training & Development",
       "industry": "all",
       "metric": "leadership_development"
+    },
+    {
+      "id": "KX-DEPT-TRN-GLOS-22",
+      "title": "Training Needs Analysis",
+      "summary": "A check that finds out which performance gaps come from missing knowledge or skills, and which need a different fix.",
+      "snippet": "Training Needs Analysis: A review of the gap between current and expected performance that separates problems training can solve from problems caused by staffing, equipment, or unclear processes. Example: If several stor",
+      "content_type": "Glossary",
+      "hall": "hall-of-words",
+      "hall_label": "Hall of Words: Glossary",
+      "department": "Training & Development",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
+      "id": "KX-DEPT-TRN-EXP-07",
+      "title": "Role-Play Training: What It Is and Why It Matters",
+      "summary": "Role-play lets employees practice difficult conversations or situations with a trainer before facing them during a real shift.",
+      "snippet": "What it is: Role-play training is a practice exercise in which an employee works through a realistic situation while a trainer or coworker plays another person, such as a guest, a delivery driver, or a coworker. The trai",
+      "content_type": "Explainer",
+      "hall": "business-understanding",
+      "hall_label": "Business Understanding",
+      "department": "Training & Development",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
+      "id": "KX-DEPT-TRN-HOW-06",
+      "title": "How to Keep Training Records Current for Transfers and Leaves",
+      "summary": "How to capture what an employee has learned and confirmed, and use that record when the employee moves to another store or returns after time away.",
+      "snippet": "Steps:\n1. Create one training record per employee listing each station or task, the date completed, the person who signed off, and the location.\n2. Record certifications and their expiration dates, keeping sensitive medi",
+      "content_type": "How-To",
+      "hall": "hall-of-practice",
+      "hall_label": "Hall of Practice: How-To Guides",
+      "department": "Training & Development",
+      "industry": "all",
+      "metric": "none"
     },
     {
       "id": "KO-AGT-FCI-HEAD",
