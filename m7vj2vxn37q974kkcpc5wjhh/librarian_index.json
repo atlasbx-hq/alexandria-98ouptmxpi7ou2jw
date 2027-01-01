@@ -1,6 +1,6 @@
 {
   "schema": "atlasbx.librarian.index.v1",
-  "scroll_count": 1076,
+  "scroll_count": 1082,
   "departments": [
     {
       "id": "DEPT-FIN",
@@ -6335,6 +6335,66 @@
       "metric": "ebitda_profitability"
     },
     {
+      "id": "KX-DEPT-LEAD-GLOS-23",
+      "title": "Situational Leadership",
+      "summary": "Adjusting how much direction and support a leader gives based on the person's skill and confidence with the specific task.",
+      "snippet": "Situational Leadership: Adjusting how much direction and support a leader gives based on the person's skill and confidence with the specific task. Example: An area manager walks a new general manager through the first we",
+      "content_type": "Glossary",
+      "hall": "hall-of-words",
+      "hall_label": "Hall of Words: Glossary",
+      "department": "Leadership & Strategy",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
+      "id": "KX-DEPT-LEAD-GLOS-24",
+      "title": "Competitive Moat",
+      "summary": "An advantage that keeps guests choosing a business and is difficult for competitors to copy.",
+      "snippet": "Competitive Moat: An advantage that keeps guests choosing a business and is difficult for competitors to copy. Example: A neighborhood restaurant's long relationships with local offices, reliable catering, and a kitchen ",
+      "content_type": "Glossary",
+      "hall": "hall-of-words",
+      "hall_label": "Hall of Words: Glossary",
+      "department": "Leadership & Strategy",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
+      "id": "KX-DEPT-LEAD-EXP-07",
+      "title": "Crisis Leadership: What It Is and Why It Matters",
+      "summary": "Crisis leadership is directing people through a sudden disruption when safety or normal operations are at risk and the full facts are not yet known.",
+      "snippet": "Crisis leadership is how a leader directs the team when something suddenly threatens people or stops normal operations, such as a severe storm, a building problem, or a payment system outage across several stores. One pe",
+      "content_type": "Explainer",
+      "hall": "business-understanding",
+      "hall_label": "Business Understanding",
+      "department": "Leadership & Strategy",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
+      "id": "KX-DEPT-LEAD-HOW-05",
+      "title": "How to Delegate a Responsibility to a Manager",
+      "summary": "How to hand a manager real ownership of a task, with clear limits on authority and agreed check-ins.",
+      "snippet": "Steps:\n1. Pick a responsibility worth handing over, such as inventory counts or the weekly schedule, and choose a manager who has the time and a reasonable starting point of skill.\n2. Describe the result you need, the st",
+      "content_type": "How-To",
+      "hall": "hall-of-practice",
+      "hall_label": "Hall of Practice: How-To Guides",
+      "department": "Leadership & Strategy",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
+      "id": "KX-DEPT-LEAD-HOW-06",
+      "title": "How to Run a Pre-Mortem Before a Launch",
+      "summary": "How to have a team imagine that a planned launch has failed, so it can find and fix weak points before rolling it out.",
+      "snippet": "Steps:\n1. Send the launch plan ahead of the meeting and name the person who will make the final decision. Invite people who will actually do the work, including a store manager and a crew-level voice where practical.\n2. ",
+      "content_type": "How-To",
+      "hall": "hall-of-practice",
+      "hall_label": "Hall of Practice: How-To Guides",
+      "department": "Leadership & Strategy",
+      "industry": "all",
+      "metric": "none"
+    },
+    {
       "id": "KX-DEPT-LEG-GLOS-01",
       "title": "Predictive Scheduling Laws",
       "summary": "Local laws in some cities and states that require advance notice of work schedules, predictability pay for certain schedule changes, or limits on clopening shifts.",
@@ -6741,6 +6801,18 @@
       "department": "Legal & Compliance",
       "industry": "all",
       "metric": "operational_compliance"
+    },
+    {
+      "id": "KX-DEPT-LEG-CASE-01",
+      "title": "Los Angeles Extends Fair Work Week Scheduling Rules to Fast-Food Restaurants",
+      "summary": "Los Angeles signed an ordinance on December 21, 2026 extending Fair Work Week protections to large fast-food chains, with first requirements taking effect April 1, 2027.",
+      "snippet": "On December 21, 2026, the Mayor of Los Angeles signed an ordinance extending the city's Fair Work Week protections, first adopted for retail workers in 2022, to large fast-food chains. Employers must provide work schedul",
+      "content_type": "Case Study",
+      "hall": "knowledge-research",
+      "hall_label": "Knowledge Research",
+      "department": "Legal & Compliance",
+      "industry": "quick_service",
+      "metric": "labor_cost"
     },
     {
       "id": "KX-DEPT-MKT-GLOS-01",
