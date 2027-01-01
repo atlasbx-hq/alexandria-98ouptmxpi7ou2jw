@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "alexandria-phone-m7vj2vxn37q974kkcpc5wjhh-";
-const CACHE_NAME = CACHE_PREFIX + "7bc0ab2a8f3621b8";
+const CACHE_NAME = CACHE_PREFIX + "4e66e2de13ec0ff7";
 const SCOPE = new URL(self.registration.scope);
 const ASSETS = [
   "./",
